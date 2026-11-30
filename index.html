@@ -65,7 +65,7 @@ textarea{resize:vertical}
 .ack input{margin-top:4px;flex-shrink:0;width:18px;height:18px}
 .ack b{color:var(--bad)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px;font-family:var(--head);letter-spacing:.16em;text-transform:uppercase}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px;font-family:var(--head);letter-spacing:.12em;font-size:16px;color:var(--navy)}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:26px}.hero img{height:58px}}
 </style>
 </head>
@@ -73,7 +73,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px;fon
 <div class="hero"><div class="in"><div class="logo"><img src="logo.png" alt=""></div>
   <div><div class="kick" id="kick"></div><h1>Head Football Coach Application</h1><p>Send us your head coaching packet.</p></div></div></div>
 <main id="main"></main>
-<footer id="foot"></footer>
+<footer id="foot">#ForThePack</footer>
 
 <script>
 var CFG = null; // loaded from the Hub using the address in config.js
@@ -90,7 +90,7 @@ function inp(id,type,ph){return '<input type="'+(type||'text')+'" id="'+id+'" pl
 function APPLI(){return '<div class="alert"><b>Important:</b> this packet does not replace the district application. To be considered for any position, you must also apply through <a href="'+esc(CFG.applitrack)+'" target="_blank" rel="noopener">AppliTrack on the Jackson County Schools website</a>. Applicants who do not apply through AppliTrack cannot be considered.</div>';}
 
 function render(){
-  $('#kick').textContent=CFG.school;$('#foot').textContent=CFG.school;document.title=CFG.school+' · Head Football Coach Application';
+  $('#kick').textContent=CFG.school;document.title=CFG.school+' · Head Football Coach Application';
   if(!CFG.open){
     $('#main').innerHTML='<div class="card done"><h2>Applications are closed</h2><p>We are not accepting football coaching packets right now. Job openings for Jackson County Schools are posted on <a href="'+esc(CFG.applitrack)+'" target="_blank" rel="noopener">AppliTrack</a>.</p></div>';
     return;
@@ -101,7 +101,7 @@ function render(){
   '<div class="card"><h2>About you</h2><div class="sub">Fields marked <span class="req">*</span> are required.</div><div class="grid">'+
     fld('First name',inp('First'),1)+fld('Last name',inp('Last'),1)+
     fld('Email',inp('Email','email'),1)+fld('Phone',inp('Phone','tel'),1)+
-    fld('Current school or program',inp('CurrentEmployer','text','e.g. Mill Creek High School'))+fld('Current role',inp('CurrentRole','text','e.g. Offensive Line Coach, Math Teacher'))+
+    fld('Current school or program',inp('CurrentEmployer','text','e.g. XYZ High School'))+fld('Current role',inp('CurrentRole','text','e.g. Offensive Line Coach, Math Teacher'))+
     fld('Do you currently work for Jackson County Schools?',radios('JCSS',['Yes','No']))+
     fld('May we contact your current employer before an offer?',radios('ContactEmployer',['Yes','No']))+
   '</div></div>'+
@@ -227,7 +227,13 @@ if(CFG){render();}
 else{
   $('#main').innerHTML='<div class="card done"><h2>Loading…</h2></div>';
   fetch(API+(API.indexOf('?')<0?'?':'&')+'portal=config').then(function(r){return r.json();}).then(function(c){if(!c.ok)throw 0;CFG=c;render();})
-    .catch(function(){$('#main').innerHTML='<div class="card done"><h2>Unavailable</h2><p>The application could not load. Please try again later.</p></div>';});
+    .catch(function(){
+      // Some networks and school accounts block this page from reaching Google. The same form also runs on Google's own site.
+      var direct=API.replace(/[?#].*$/,'')+'?apply=football';
+      $('#main').innerHTML='<div class="card done"><h2>Open the application</h2><p>Your network or browser blocked this page from loading the form here.<br>Use the button below to open the same application on Google\'s site.</p>'+
+        '<p><a class="btn" style="display:inline-block;text-decoration:none" href="'+esc(direct)+'" target="_top">Open the application</a></p>'+
+        '<p class="small">Still not working? Try a personal device or a different browser.</p></div>';
+    });
 }
 </script>
 </body>

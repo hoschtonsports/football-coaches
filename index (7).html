@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoschton Football Coaching Application</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#11284B;--navy2:#1A3966;--blue:#79ADD5;--bluel:#E8F1F9;--ink:#18222F;--mut:#5F6E82;--line:#DDE4EC;--bg:#F3F6FA;--bad:#B93A2C;--ok:#1C8A57;--head:"Husky Bold","Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:Barlow,system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.45}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.04em;color:var(--navy);margin:0}
+.hero{background:var(--navy);color:#fff;border-bottom:5px solid var(--blue)}
+.hero .in{max-width:860px;margin:0 auto;padding:26px 20px;display:flex;gap:18px;align-items:center}
+.hero .logo{background:#fff;border-radius:14px;padding:8px 10px;display:flex;flex-shrink:0}
+.hero img{height:78px;display:block}
+.hero h1{color:#fff;font-size:34px;line-height:1}
+.hero .kick{font-family:var(--head);letter-spacing:.16em;color:var(--blue);font-size:16px;margin-bottom:4px}
+.hero p{margin:8px 0 0;color:#C9D9EC}
+main{max-width:860px;margin:0 auto;padding:20px 20px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.card>h2{font-size:21px;margin-bottom:4px}
+.card>.sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+.alert{border-radius:12px;padding:16px 18px;margin-bottom:16px;border:1px solid #F1DFAE;background:#FFF8E6;color:#5B4510}
+.alert.navy{background:var(--bluel);border-color:#C5DCEF;color:var(--navy)}
+.alert b{color:inherit}
+.alert a{color:var(--navy);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.full{grid-column:1/-1}
+label.l{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:4px}
+.req{color:var(--bad)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],select,textarea{width:100%;font:inherit;color:inherit;border:1px solid #C9D3DF;border-radius:8px;padding:9px 11px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+textarea{resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;border:1px solid #C9D3DF;border-radius:20px;padding:6px 13px;cursor:pointer;user-select:none;font-size:14.5px;background:#fff}
+.chip input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip input:focus-visible+span{outline:2px solid var(--blue)}
+.radios{display:flex;gap:16px;flex-wrap:wrap}
+.radios label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.drop{border:2px dashed #C9D3DF;border-radius:10px;padding:14px;background:#FAFCFE}
+.drop.has{border-style:solid;border-color:var(--blue)}
+.drop .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.drop .name{font-weight:600}
+.files{list-style:none;margin:8px 0 0;padding:0}
+.files li{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px solid #EDF1F5;font-size:14.5px}
+.files li span{flex:1;word-break:break-all}
+.x{background:none;border:0;color:var(--bad);cursor:pointer;font-size:13px;font-weight:600}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--navy2)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);padding:7px 14px;font-size:14px}
+.small{font-size:13px;color:var(--mut)}
+.err{color:var(--bad);font-weight:600;margin-top:10px;white-space:pre-wrap}
+.prog{height:10px;background:#E9EEF4;border-radius:6px;overflow:hidden;margin-top:12px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+.done{text-align:center;padding:30px 20px}
+.done img{height:110px}
+.done h2{font-size:30px;margin:10px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px;font-family:var(--head);letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:26px}.hero img{height:58px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in"><div class="logo"><img src="logo.png" alt="Hoschton Huskies"></div>
+  <div><div class="kick">Hoschton High School</div><h1>Football Coaching Application</h1><p>Send us your coaching packet. Opening Fall 2027.</p></div></div></div>
+<main id="main"></main>
+<footer>For the Pack</footer>
+
+<script>
+var CFG = null;
+// >>> Paste the URL of the Hub's PUBLIC deployment (access: Anyone) between the quotes. It ends in /exec.
+window.HHH_API = 'PASTE_PUBLIC_DEPLOYMENT_URL_HERE';
+var API = window.HHH_API || ''; // set only in the GitHub-hosted copy
+var FILES = { 'Resume': [], 'Cover Letter': [], 'Other': [] };
+
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function chips(name,opts){return '<div class="chips">'+opts.map(function(o,i){return '<label class="chip"><input type="checkbox" name="'+name+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>';}).join('')+'</div>';}
+function radios(name,opts){return '<div class="radios">'+opts.map(function(o){return '<label><input type="radio" name="'+name+'" value="'+esc(o)+'"> '+esc(o)+'</label>';}).join('')+'</div>';}
+function fld(label,html,req,full){return '<div class="'+(full?'full':'')+'"><label class="l">'+label+(req?' <span class="req">*</span>':'')+'</label>'+html+'</div>';}
+function inp(id,type,ph){return '<input type="'+(type||'text')+'" id="'+id+'" placeholder="'+esc(ph||'')+'">';}
+
+function APPLI(){return '<div class="alert"><b>Important:</b> this packet does not replace the district application. To be considered for any position, you must also apply through <a href="'+esc(CFG.applitrack)+'" target="_blank" rel="noopener">AppliTrack on the Jackson County Schools website</a>. Applicants who do not apply through AppliTrack cannot be considered.</div>';}
+
+function render(){
+  if(!CFG.open){
+    $('#main').innerHTML='<div class="card done"><h2>Applications are closed</h2><p>We are not accepting football coaching packets right now. Job openings for Jackson County Schools are posted on <a href="'+esc(CFG.applitrack)+'" target="_blank" rel="noopener">AppliTrack</a>.</p></div>';
+    return;
+  }
+  var sports=['Basketball','Baseball','Softball','Track & Field','Wrestling','Soccer','Strength & Conditioning','Other'];
+  $('#main').innerHTML=APPLI()+
+  '<form id="f" novalidate>'+
+  '<div class="card"><h2>About you</h2><div class="sub">Fields marked <span class="req">*</span> are required.</div><div class="grid">'+
+    fld('First name',inp('First'),1)+fld('Last name',inp('Last'),1)+
+    fld('Email',inp('Email','email'),1)+fld('Phone',inp('Phone','tel'),1)+
+    fld('Current school or program',inp('CurrentEmployer','text','e.g. Mill Creek High School'))+fld('Current role',inp('CurrentRole','text','e.g. Offensive Line Coach, Math Teacher'))+
+    fld('Do you currently work for Jackson County Schools?',radios('JCSS',['Yes','No']))+
+    fld('May we contact your current employer before an offer?',radios('ContactEmployer',['Yes','No']))+
+  '</div></div>'+
+  '<div class="card"><h2>Coaching</h2><div class="grid">'+
+    fld('Positions you are applying for',chips('PositionsSought',CFG.roles),1,1)+
+    fld('Coaching experience',
+      '<textarea id="CoachingExperience" rows="5" placeholder="Schools, years, positions coached and levels (varsity, JV, middle school), plus anything else we should know."></textarea>',0,1)+
+    fld('Other sports you would coach',chips('OtherSports',sports),0,1)+
+    fld('Links (Hudl, film, website)',inp('Links','text','Paste any links'),0,1)+
+    fld('Do you hold a CDL (can drive a bus)?',radios('CDL',['Yes','No']))+
+  '</div></div>'+
+  '<div class="card"><h2>Teaching</h2><div class="sub">Most coaching positions are filled by teachers in the building. Leave these blank if you are applying only to coach.</div><div class="grid">'+
+    fld('Teaching area',
+      '<select id="PrimaryArea"><option value="">Not applying to teach</option>'+CFG.areas.map(function(a){return '<option>'+esc(a)+'</option>';}).join('')+'</select>')+
+    fld('Georgia certification',
+      '<select id="CertStatus"><option value=""></option><option>GaPSC Professional</option><option>GaPSC Induction</option><option>Provisional / Non-Renewable</option><option>Out-of-State Certificate</option><option>Pursuing Certification</option><option>Not certified</option></select>')+
+    fld('Certificate fields',inp('CertFields','text','e.g. Health & PE P-12'))+
+    fld('Years of teaching experience','<input type="number" id="YearsTeaching" min="0" max="60">')+
+  '</div></div>'+
+  '<div class="card"><h2>Your packet</h2><div class="sub">PDF or Word preferred. Up to '+CFG.maxMb+' MB per file, '+CFG.maxFiles+' files in all.</div>'+
+    drop('Resume','Resume',true,false)+drop('Cover Letter','Cover letter',true,false)+drop('Other','Any other documents',false,true,'Letters of recommendation, coaching philosophy, offensive or defensive playbook samples, certifications, and so on.')+
+  '</div>'+
+  '<div class="card"><h2>AppliTrack</h2><div class="grid">'+
+    fld('Have you applied through AppliTrack on the Jackson County Schools website?',radios('AppliTrack',['Yes','Not yet']),1,1)+
+    fld('Anything else you would like us to know?','<textarea id="Message" rows="3"></textarea>',0,1)+
+    '<div class="full"><label class="radios"><input type="checkbox" id="Certify"> <span>The information in this packet is true and complete to the best of my knowledge. <span class="req">*</span></span></label></div>'+
+    '<div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>'+
+  '</div><p class="small">Please do not include your Social Security number, date of birth or other personal identification on any document.</p>'+
+    '<button class="btn" id="go" type="submit">Submit my packet</button><div class="prog" id="prog"><i></i></div><div class="err" id="err" role="alert"></div></div>'+
+  '</form>';
+  ['Resume','Cover Letter','Other'].forEach(drawFiles);
+  $('#f').addEventListener('submit',submit);
+}
+function drop(kind,label,req,multi,help){
+  var id='file_'+kind.replace(/\s/g,'');
+  return '<div style="margin-bottom:14px"><label class="l">'+label+(req?' <span class="req">*</span>':'')+'</label><div class="drop" id="d_'+id+'"><div class="row">'+
+    '<input type="file" id="'+id+'" '+(multi?'multiple':'')+' accept="'+CFG.ext.map(function(e){return '.'+e;}).join(',')+'" onchange="pick(\''+kind+'\',this)">'+
+    (help?'<span class="small">'+esc(help)+'</span>':'')+'</div><ul class="files" id="l_'+id+'"></ul></div></div>';
+}
+function pick(kind,input){
+  var picked=[].slice.call(input.files),msgs=[];
+  picked.forEach(function(f){
+    var ext=(f.name.split('.').pop()||'').toLowerCase();
+    if(CFG.ext.indexOf(ext)<0){msgs.push(f.name+': that file type is not accepted.');return;}
+    if(f.size>CFG.maxMb*1024*1024){msgs.push(f.name+' is larger than '+CFG.maxMb+' MB.');return;}
+    if(kind==='Other')FILES.Other.push(f);else FILES[kind]=[f];
+  });
+  input.value='';
+  var total=FILES.Resume.length+FILES['Cover Letter'].length+FILES.Other.length;
+  if(total>CFG.maxFiles){FILES.Other=FILES.Other.slice(0,Math.max(0,CFG.maxFiles-FILES.Resume.length-FILES['Cover Letter'].length));msgs.push('You can upload up to '+CFG.maxFiles+' files.');}
+  $('#err').textContent=msgs.join('\n');
+  drawFiles(kind);
+}
+function drawFiles(kind){
+  var id='file_'+kind.replace(/\s/g,'');
+  var list=FILES[kind];
+  $('#d_'+id).className='drop'+(list.length?' has':'');
+  $('#l_'+id).innerHTML=list.map(function(f,i){return '<li><span>'+esc(f.name)+' <span class="small">('+Math.max(1,Math.round(f.size/1024))+' KB)</span></span><button type="button" class="x" onclick="removeFile(\''+kind+'\','+i+')">Remove</button></li>';}).join('');
+}
+function removeFile(kind,i){FILES[kind].splice(i,1);drawFiles(kind);}
+function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function radio(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+function checks(name){return [].slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(x){return x.value;});}
+
+function run(fn){var args=[].slice.call(arguments,1);
+  if(API){
+    var body=fn==='portalStart'?{action:'start',form:JSON.parse(args[0])}:fn==='portalFile'?{action:'file',token:args[0],kind:args[1],name:args[2],mime:args[3],data:args[4]}:{action:'finish',token:args[0]};
+    return fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}).catch(function(){throw new Error('Could not reach the application server. Check your connection and try again.');})
+      .then(function(o){if(o.ok)return o;throw new Error(o.error||'Something went wrong.');});
+  }
+  return new Promise(function(res,rej){
+  var r=google.script.run.withSuccessHandler(function(s){var o=JSON.parse(s);if(o.ok)res(o);else rej(new Error(o.error));}).withFailureHandler(function(e){rej(e);});
+  r[fn].apply(r,args);});}
+function readFile(f){return new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(){res(String(rd.result).split(',')[1]||'');};rd.onerror=function(){rej(new Error('Could not read '+f.name));};rd.readAsDataURL(f);});}
+
+function submit(e){
+  e.preventDefault();
+  var form={First:val('First'),Last:val('Last'),Email:val('Email'),Phone:val('Phone'),CurrentEmployer:val('CurrentEmployer'),CurrentRole:val('CurrentRole'),
+    JCSS:radio('JCSS'),ContactEmployer:radio('ContactEmployer'),PositionsSought:checks('PositionsSought'),CoachingExperience:val('CoachingExperience'),
+    OtherSports:checks('OtherSports'),Links:val('Links'),CDL:radio('CDL'),PrimaryArea:val('PrimaryArea'),CertStatus:val('CertStatus'),CertFields:val('CertFields'),
+    YearsTeaching:val('YearsTeaching'),AppliTrack:radio('AppliTrack'),Message:val('Message'),website:val('website')};
+  var miss=[];
+  if(!form.First||!form.Last)miss.push('your name');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.Email))miss.push('a valid email');
+  if(!form.Phone)miss.push('a phone number');
+  if(!form.PositionsSought.length)miss.push('at least one position');
+  if(!FILES.Resume.length)miss.push('your resume');
+  if(!FILES['Cover Letter'].length)miss.push('your cover letter');
+  if(!form.AppliTrack)miss.push('whether you have applied on AppliTrack');
+  if(!$('#Certify').checked)miss.push('the confirmation checkbox');
+  if(miss.length){$('#err').textContent='Please add '+miss.join(', ')+'.';return;}
+  $('#err').textContent='';
+  var btn=$('#go');btn.disabled=true;btn.textContent='Submitting…';
+  var all=[];['Resume','Cover Letter','Other'].forEach(function(k){FILES[k].forEach(function(f){all.push({k:k,f:f});});});
+  var bar=$('#prog'),fill=bar.querySelector('i');bar.style.display='block';
+  var steps=all.length+2,done=0,step=function(){done++;fill.style.width=Math.round(done/steps*100)+'%';};
+  var token;
+  run('portalStart',JSON.stringify(form)).then(function(o){token=o.token;step();
+    return all.reduce(function(p,x){return p.then(function(){btn.textContent='Uploading '+x.f.name+'…';return readFile(x.f).then(function(b64){return run('portalFile',token,x.k,x.f.name,x.f.type,b64);}).then(step);});},Promise.resolve());
+  }).then(function(){return run('portalFinish',token);}).then(function(o){step();thanks(form,o);})
+  .catch(function(err){btn.disabled=false;btn.textContent='Submit my packet';bar.style.display='none';
+    $('#err').textContent=(err&&err.message||String(err))+(token?'\nYour information was saved. You can submit again to add the missing files.':'');});
+}
+function thanks(form,o){
+  window.scrollTo(0,0);
+  $('#main').innerHTML='<div class="card done"><img src="'+document.querySelector('.hero img').src+'" alt=""><h2>Packet received</h2><p>Thank you, '+esc(form.First)+'. Your information and documents were sent to Hoschton High School Athletics.</p></div>'+
+    (form.AppliTrack==='Yes'
+      ?'<div class="alert navy">You told us you have applied on AppliTrack. Thank you. If you have not finished that application, please complete it now: <a href="'+esc(o.applitrack)+'" target="_blank" rel="noopener">Jackson County Schools AppliTrack</a>.</div>'
+      :'<div class="alert"><b>One more step:</b> you must apply through <a href="'+esc(o.applitrack)+'" target="_blank" rel="noopener">AppliTrack on the Jackson County Schools website</a>. Applicants who do not apply through AppliTrack cannot be considered.</div>');
+}
+if(CFG){render();}
+else{
+  $('#main').innerHTML='<div class="card done"><h2>Loading…</h2></div>';
+  fetch(API+(API.indexOf('?')<0?'?':'&')+'portal=config').then(function(r){return r.json();}).then(function(c){if(!c.ok)throw 0;CFG=c;render();})
+    .catch(function(){$('#main').innerHTML='<div class="card done"><h2>Unavailable</h2><p>The application could not load. Please try again later.</p></div>';});
+}
+</script>
+</body>
+</html>

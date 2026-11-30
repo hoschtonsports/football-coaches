@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hoschton Football Coaching Application</title>
+<title>Head Football Coach Application</title>
 <link rel="icon" href="logo.png">
+<script src="config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#11284B;--navy2:#1A3966;--blue:#79ADD5;--bluel:#E8F1F9;--ink:#18222F;--mut:#5F6E82;--line:#DDE4EC;--bg:#F3F6FA;--bad:#B93A2C;--ok:#1C8A57;--head:"Husky Bold","Barlow Condensed","Arial Narrow",sans-serif}
@@ -59,21 +60,23 @@ textarea{resize:vertical}
 .done{text-align:center;padding:30px 20px}
 .done img{height:110px}
 .done h2{font-size:30px;margin:10px 0}
+.ack{display:flex;gap:10px;align-items:flex-start;border:2px solid #F1DFAE;background:#FFF8E6;border-radius:10px;padding:12px 14px;cursor:pointer;margin-top:4px}
+.ack.no{border-color:#E7B8B0;background:#FDF0EE}
+.ack input{margin-top:4px;flex-shrink:0;width:18px;height:18px}
+.ack b{color:var(--bad)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px;font-family:var(--head);letter-spacing:.16em;text-transform:uppercase}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:26px}.hero img{height:58px}}
 </style>
 </head>
 <body>
-<div class="hero"><div class="in"><div class="logo"><img src="logo.png" alt="Hoschton Huskies"></div>
-  <div><div class="kick">Hoschton High School</div><h1>Football Coaching Application</h1><p>Send us your coaching packet. Opening Fall 2027.</p></div></div></div>
+<div class="hero"><div class="in"><div class="logo"><img src="logo.png" alt=""></div>
+  <div><div class="kick" id="kick"></div><h1>Head Football Coach Application</h1><p>Send us your head coaching packet.</p></div></div></div>
 <main id="main"></main>
-<footer>For the Pack</footer>
+<footer id="foot"></footer>
 
 <script>
-var CFG = null;
-// >>> Paste the URL of the Hub's PUBLIC deployment (access: Anyone) between the quotes. It ends in /exec.
-window.HHH_API = 'https://script.google.com/macros/s/AKfycbzQcG2UA0RNGKgSUkbphWF7wU1LCJzlXTTzaFMzkDe_cR9nUI7MDUNKrYHUTtcUu3XlDg/exec';
+var CFG = null; // loaded from the Hub using the address in config.js
 var API = window.HHH_API || ''; // set only in the GitHub-hosted copy
 var FILES = { 'Resume': [], 'Cover Letter': [], 'Other': [] };
 
@@ -87,6 +90,7 @@ function inp(id,type,ph){return '<input type="'+(type||'text')+'" id="'+id+'" pl
 function APPLI(){return '<div class="alert"><b>Important:</b> this packet does not replace the district application. To be considered for any position, you must also apply through <a href="'+esc(CFG.applitrack)+'" target="_blank" rel="noopener">AppliTrack on the Jackson County Schools website</a>. Applicants who do not apply through AppliTrack cannot be considered.</div>';}
 
 function render(){
+  $('#kick').textContent=CFG.school;$('#foot').textContent=CFG.school;document.title=CFG.school+' · Head Football Coach Application';
   if(!CFG.open){
     $('#main').innerHTML='<div class="card done"><h2>Applications are closed</h2><p>We are not accepting football coaching packets right now. Job openings for Jackson County Schools are posted on <a href="'+esc(CFG.applitrack)+'" target="_blank" rel="noopener">AppliTrack</a>.</p></div>';
     return;
@@ -102,12 +106,11 @@ function render(){
     fld('May we contact your current employer before an offer?',radios('ContactEmployer',['Yes','No']))+
   '</div></div>'+
   '<div class="card"><h2>Coaching</h2><div class="grid">'+
-    fld('Positions you are applying for',chips('PositionsSought',CFG.roles),1,1)+
+    '<div class="full"><label class="l">Position</label><div style="font-weight:700;font-size:17px;color:var(--navy)">Head Football Coach</div></div>'+
     fld('Coaching experience',
       '<textarea id="CoachingExperience" rows="5" placeholder="Schools, years, positions coached and levels (varsity, JV, middle school), plus anything else we should know."></textarea>',0,1)+
     fld('Other sports you would coach',chips('OtherSports',sports),0,1)+
     fld('Links (Hudl, film, website)',inp('Links','text','Paste any links'),0,1)+
-    fld('Do you hold a CDL (can drive a bus)?',radios('CDL',['Yes','No']))+
   '</div></div>'+
   '<div class="card"><h2>Teaching</h2><div class="sub">Most coaching positions are filled by teachers in the building. Leave these blank if you are applying only to coach.</div><div class="grid">'+
     fld('Teaching area',
@@ -124,12 +127,24 @@ function render(){
     fld('Have you applied through AppliTrack on the Jackson County Schools website?',radios('AppliTrack',['Yes','Not yet']),1,1)+
     fld('Anything else you would like us to know?','<textarea id="Message" rows="3"></textarea>',0,1)+
     '<div class="full"><label class="radios"><input type="checkbox" id="Certify"> <span>The information in this packet is true and complete to the best of my knowledge. <span class="req">*</span></span></label></div>'+
+    '<div class="full" id="ackBox"></div>'+
     '<div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>'+
   '</div><p class="small">Please do not include your Social Security number, date of birth or other personal identification on any document.</p>'+
     '<button class="btn" id="go" type="submit">Submit my packet</button><div class="prog" id="prog"><i></i></div><div class="err" id="err" role="alert"></div></div>'+
   '</form>';
   ['Resume','Cover Letter','Other'].forEach(drawFiles);
+  [].forEach.call(document.querySelectorAll('input[name="AppliTrack"]'),function(r){r.addEventListener('change',drawAck);});
+  drawAck();
   $('#f').addEventListener('submit',submit);
+}
+// Required AppliTrack acknowledgment at the bottom of the form. The wording depends on their answer.
+function drawAck(){
+  var a=radio('AppliTrack'),box=$('#ackBox');if(!box)return;
+  var link='<a href="'+esc(CFG.applitrack)+'" target="_blank" rel="noopener">AppliTrack on the Jackson County Schools website</a>';
+  var text=a==='Not yet'
+    ?'I understand that <b>I cannot be considered</b> for this position until I have applied through '+link+'.'
+    :'I understand that I must apply through '+link+' to be considered. Applicants who do not apply through AppliTrack cannot be considered.';
+  box.innerHTML='<label class="ack '+(a==='Not yet'?'no':'')+'"><input type="checkbox" id="AckAppliTrack"><span>'+text+' <span class="req">*</span></span></label>';
 }
 function drop(kind,label,req,multi,help){
   var id='file_'+kind.replace(/\s/g,'');
@@ -176,18 +191,18 @@ function readFile(f){return new Promise(function(res,rej){var rd=new FileReader(
 function submit(e){
   e.preventDefault();
   var form={First:val('First'),Last:val('Last'),Email:val('Email'),Phone:val('Phone'),CurrentEmployer:val('CurrentEmployer'),CurrentRole:val('CurrentRole'),
-    JCSS:radio('JCSS'),ContactEmployer:radio('ContactEmployer'),PositionsSought:checks('PositionsSought'),CoachingExperience:val('CoachingExperience'),
-    OtherSports:checks('OtherSports'),Links:val('Links'),CDL:radio('CDL'),PrimaryArea:val('PrimaryArea'),CertStatus:val('CertStatus'),CertFields:val('CertFields'),
-    YearsTeaching:val('YearsTeaching'),AppliTrack:radio('AppliTrack'),Message:val('Message'),website:val('website')};
+    JCSS:radio('JCSS'),ContactEmployer:radio('ContactEmployer'),CoachingExperience:val('CoachingExperience'),
+    OtherSports:checks('OtherSports'),Links:val('Links'),PrimaryArea:val('PrimaryArea'),CertStatus:val('CertStatus'),CertFields:val('CertFields'),
+    YearsTeaching:val('YearsTeaching'),AppliTrack:radio('AppliTrack'),AppliTrackAck:!!($('#AckAppliTrack')&&$('#AckAppliTrack').checked),Message:val('Message'),website:val('website')};
   var miss=[];
   if(!form.First||!form.Last)miss.push('your name');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.Email))miss.push('a valid email');
   if(!form.Phone)miss.push('a phone number');
-  if(!form.PositionsSought.length)miss.push('at least one position');
   if(!FILES.Resume.length)miss.push('your resume');
   if(!FILES['Cover Letter'].length)miss.push('your cover letter');
   if(!form.AppliTrack)miss.push('whether you have applied on AppliTrack');
   if(!$('#Certify').checked)miss.push('the confirmation checkbox');
+  if(form.AppliTrack&&!form.AppliTrackAck)miss.push('the AppliTrack acknowledgment');
   if(miss.length){$('#err').textContent='Please add '+miss.join(', ')+'.';return;}
   $('#err').textContent='';
   var btn=$('#go');btn.disabled=true;btn.textContent='Submitting…';
@@ -203,10 +218,10 @@ function submit(e){
 }
 function thanks(form,o){
   window.scrollTo(0,0);
-  $('#main').innerHTML='<div class="card done"><img src="'+document.querySelector('.hero img').src+'" alt=""><h2>Packet received</h2><p>Thank you, '+esc(form.First)+'. Your information and documents were sent to Hoschton High School Athletics.</p></div>'+
+  $('#main').innerHTML='<div class="card done"><img src="'+document.querySelector('.hero img').src+'" alt=""><h2>Packet received</h2><p>Thank you, '+esc(form.First)+'. Your information and documents were sent to '+esc(CFG.school)+'.</p></div>'+
     (form.AppliTrack==='Yes'
       ?'<div class="alert navy">You told us you have applied on AppliTrack. Thank you. If you have not finished that application, please complete it now: <a href="'+esc(o.applitrack)+'" target="_blank" rel="noopener">Jackson County Schools AppliTrack</a>.</div>'
-      :'<div class="alert"><b>One more step:</b> you must apply through <a href="'+esc(o.applitrack)+'" target="_blank" rel="noopener">AppliTrack on the Jackson County Schools website</a>. Applicants who do not apply through AppliTrack cannot be considered.</div>');
+      :'<div class="alert"><b>One more step:</b> you cannot be considered until you apply through <a href="'+esc(o.applitrack)+'" target="_blank" rel="noopener">AppliTrack on the Jackson County Schools website</a>. Please do that as soon as possible.</div>');
 }
 if(CFG){render();}
 else{
